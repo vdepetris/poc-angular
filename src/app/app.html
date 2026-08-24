@@ -1,0 +1,42 @@
+<main class="page">
+  <section class="task-card" aria-labelledby="page-title">
+    <header>
+      <p class="eyebrow">POC Angular</p>
+      <h1 id="page-title">Mis tareas</h1>
+      <p class="subtitle">Organizá lo que tenés que hacer hoy.</p>
+    </header>
+
+    <form class="task-form" (ngSubmit)="addTask()">
+      <label for="new-task">Nueva tarea</label>
+      <div class="input-row">
+        <input id="new-task" name="newTask" type="text" placeholder="Ej: Comprar leche"
+          autocomplete="off" maxlength="100" [(ngModel)]="newTask" />
+        <button class="add-button" type="submit" [disabled]="!newTask.trim()">Agregar</button>
+      </div>
+    </form>
+
+    @if (tasks().length > 0) {
+      <ul class="task-list" aria-label="Lista de tareas">
+        @for (task of tasks(); track task.id) {
+          <li class="task-item" [class.completed]="task.completed">
+            <label class="task-content">
+              <input type="checkbox" [checked]="task.completed" (change)="toggleTask(task.id)" />
+              <span>{{ task.title }}</span>
+            </label>
+            <button class="delete-button" type="button" (click)="deleteTask(task.id)"
+              [attr.aria-label]="'Eliminar ' + task.title">Eliminar</button>
+          </li>
+        }
+      </ul>
+      <footer class="summary">
+        {{ pendingCount() }} {{ pendingCount() === 1 ? 'tarea pendiente' : 'tareas pendientes' }}
+      </footer>
+    } @else {
+      <div class="empty-state">
+        <span aria-hidden="true">✓</span>
+        <p>No hay tareas todavía.</p>
+        <small>Agregá una usando el campo de arriba.</small>
+      </div>
+    }
+  </section>
+</main>
