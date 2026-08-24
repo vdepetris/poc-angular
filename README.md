@@ -1,6 +1,12 @@
 # POC Angular — Lista de tareas
 
-Aplicación sencilla para agregar, completar y eliminar tareas. Los datos se guardan en `localStorage`.
+Aplicación sencilla para agregar, completar y eliminar tareas. Los datos se guardan en `localStorage`.\
+
+# Integrantes
+
+Depetris Valentin 51203
+Bruneli Lautaro 52404
+
 
 ## Ejecutar
 
@@ -11,9 +17,3 @@ npm start
 
 Abrí `http://localhost:4200`.
 
-## Verificar
-
-```bash
-npm test
-npm run build
-```
