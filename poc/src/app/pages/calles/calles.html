@@ -1,0 +1,50 @@
+<main class="contenedor">
+  <h1>Selector de ubicación</h1>
+  <p class="ayuda">Seleccioná cada opción para habilitar la siguiente.</p>
+
+  <div class="formulario">
+    <div class="campo">
+      <label for="provincia">Provincia</label>
+      <select id="provincia" name="provincia" [(ngModel)]="provinciaId" (ngModelChange)="cambiarProvincia()">
+        <option value="">Seleccioná una provincia</option>
+        @for (provincia of provincias; track provincia.id) {
+          <option [value]="provincia.id">{{ provincia.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="departamento">Departamento</label>
+      <select id="departamento" name="departamento" [(ngModel)]="departamentoId"
+        (ngModelChange)="cambiarDepartamento()" [disabled]="!provinciaId">
+        <option value="">Seleccioná un departamento</option>
+        @for (departamento of departamentos; track departamento.id) {
+          <option [value]="departamento.id">{{ departamento.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="localidad">Localidad</label>
+      <select id="localidad" name="localidad" [(ngModel)]="localidadId"
+        (ngModelChange)="cambiarLocalidad()" [disabled]="!departamentoId">
+        <option value="">Seleccioná una localidad</option>
+        @for (localidad of localidades; track localidad.id) {
+          <option [value]="localidad.id">{{ localidad.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    @if (cargando) { <p class="estado">Cargando opciones...</p> }
+  </div>
+
+  @if (error) { <p class="error">{{ error }}</p> }
+  @if (localidadSeleccionada; as localidad) {
+    <article class="seleccion">
+      <h2>Ubicación seleccionada</h2>
+      <p><strong>Provincia:</strong> {{ provinciaSeleccionada?.nombre }}</p>
+      <p><strong>Departamento:</strong> {{ departamentoSeleccionado?.nombre }}</p>
+      <p><strong>Localidad:</strong> {{ localidad.nombre }}</p>
+    </article>
+  }
+</main>

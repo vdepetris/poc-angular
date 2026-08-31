@@ -1,0 +1,9 @@
+<h1>Formulario</h1>
+
+<app-formulario
+  (formularioEnviado)="recibirFormulario($event)"
+/>
+
+<app-aviso
+  [datos]="datosRecibidos()"
+/>

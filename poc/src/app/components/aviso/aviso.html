@@ -1,0 +1,9 @@
+@if (datos(); as formulario) {
+  <section class="aviso">
+    <h2>Formulario recibido</h2>
+
+    <p><strong>Nombre:</strong> {{ formulario.nombre }}</p>
+    <p><strong>Correo:</strong> {{ formulario.email }}</p>
+    <p><strong>Mensaje:</strong> {{ formulario.mensaje }}</p>
+  </section>
+}
